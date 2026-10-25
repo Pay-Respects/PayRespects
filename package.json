@@ -1,0 +1,16 @@
+{
+  "name": "fluxer-f-bot",
+  "version": "1.0.0",
+  "description": "Press F to pay respects bot for Fluxer",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node --env-file=.env index.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fluxerjs/core": "^3.3.0"
+  }
+}

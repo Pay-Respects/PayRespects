@@ -1,0 +1,9 @@
+services:
+  pay-respects:
+    image: ghcr.io/pay-respects/payrespects:latest
+    container_name: pay-respects
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./statuses.txt:/app/statuses.txt:ro

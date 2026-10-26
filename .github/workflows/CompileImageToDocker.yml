@@ -1,3 +1,4 @@
+
 name: Build and Publish DockerImage (Yay)
 
 on:
@@ -24,6 +25,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -37,19 +41,18 @@ jobs:
       - name: Prepare image name
         run: echo "IMAGE_NAME=${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
-
-      - name: Prepare image name
-        run: echo "IMAGE_NAME=${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
-
       - name: Build and publish image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ env.IMAGE_NAME }}:latest
+          platforms: linux/amd64,linux/arm64,linux/arm/v7
+          tags: |
+            ghcr.io/${{ env.IMAGE_NAME }}:latest
+            ghcr.io/${{ env.IMAGE_NAME }}:${{ github.ref_type == 'tag' && github.ref_name || 'main' }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.licenses=AGPL-3.0
 
       - name: Show image
-        run: echo "Published ghcr.io/${IMAGE_NAME}:latest" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Published multi-platform image ghcr.io/${IMAGE_NAME}:latest" >> "$GITHUB_STEP_SUMMARY"

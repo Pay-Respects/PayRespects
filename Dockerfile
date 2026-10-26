@@ -5,6 +5,6 @@ WORKDIR /app
 COPY package.json ./
 RUN npm install --omit=dev
 
-COPY index.js statuses.txt ./
+COPY index.js ./
 
 CMD ["node", "index.js"]

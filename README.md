@@ -31,7 +31,7 @@ example3
 The normal status. Which is the community count or what you sent in .env stays up for 1 minute. Then it picks a random line from the `statuses.txt` Or what file name you set in .env
 Then it shows that line in the status for 10 seconds. Then goes back to the normal status. over and over. 
 
-## Requirements (Instructions and Requirements for Docker can be found in "Docker Setup")
+## Requirements, If you are looking for docker instructions. see [here](https://github.com/Pay-Respects/PayRespects#docker-setup)
 
 - Node.js 22.13 or newer
 

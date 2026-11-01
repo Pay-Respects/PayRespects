@@ -31,7 +31,7 @@ example3
 The normal status. Which is the community count or what you sent in .env stays up for 1 minute. Then it picks a random line from the `statuses.txt` Or what file name you set in .env
 Then it shows that line in the status for 10 seconds. Then goes back to the normal status. over and over. 
 
-## Requirements
+## Requirements (Instructions and Requirements for Docker can be found in "Docker Setup")
 
 - Node.js 22.13 or newer
 
@@ -44,6 +44,51 @@ cp .env.example .env
 Then go in the .env and configure your settings. Then in your terminal that is added to the folder the bot code is in. you do `npm start`
 
 Give the bot permission to view channels and send messages.
+
+## Docker Setup
+
+## Requirements
+
+- Docker
+- Docker Compose
+
+## Setup
+
+Our setup is very simple. We have an Installation script that will pull every file you need to run PayRespects on Docker. 
+
+Run our install script on your terminal. Make sure you are in the folder where you want the PayRespects files to be stored
+
+Linux/macOS
+```sh
+bash <(curl -fsSL "https://raw.githubusercontent.com/Pay-Respects/PayRespects-Docker/main/install.sh")
+```
+
+Windows PowerShell
+```sh
+irm "https://raw.githubusercontent.com/Pay-Respects/PayRespects-Docker/main/install.ps1" | iex
+```
+Once the three files have downloaded, open the `.env` file. It explains what each setting does and how to configure it.
+
+Fill in the settings you want to use. Leave settings empty if you don't need them, Or remove them entirely from the `.env`. Do not comment out variables, as that only works on bare metal, not Docker.
+
+```
+docker compose pull
+docker compose up -d
+```
+The bot should be running. If you make any changes to .env and want them to take effect, just run `docker compose up -d`
+
+## Commands
+
+PayRespects has a additional command besides just pressing F
+
+`pr!stats`
+will make the bot respond with the following information
+
+- Fluxer REST
+- Fluxer gateway
+- Memory
+- Uptime
+- Communities
 
 ## Configuration
 

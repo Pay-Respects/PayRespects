@@ -4,6 +4,7 @@ import path from 'node:path';
 import tls from 'node:tls';
 import { fileURLToPath } from 'node:url';
 import { Client, Events } from '@fluxerjs/core';
+import { setupStatsCommand } from './stats.js';
 
 const USER_COOLDOWN_MS = 3000;
 const CHANNEL_COOLDOWN_MS = 1000;
@@ -219,6 +220,7 @@ function attachHandlers(name, client, statusText) {
   });
 
   setupStatus(name, client, statusText);
+  setupStatsCommand(client, name);
 
   client.on('error', (err) => {
     console.error(`[${name}] Gateway error: ${err?.message ?? err}`);

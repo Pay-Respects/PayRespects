@@ -7,5 +7,6 @@ RUN npm install --omit=dev
 
 COPY index.js ./
 COPY stats.js ./
+COPY respects.js ./
 
 CMD ["node", "index.js"]

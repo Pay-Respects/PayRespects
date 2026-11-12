@@ -4,10 +4,9 @@ import path from 'node:path';
 import tls from 'node:tls';
 import { fileURLToPath } from 'node:url';
 import { Client, Events } from '@fluxerjs/core';
+import { setupRespectsCommand } from './respects.js';
 import { setupStatsCommand } from './stats.js';
 
-const USER_COOLDOWN_MS = 3000;
-const CHANNEL_COOLDOWN_MS = 1000;
 const STATUS_BASE_MS = 60_000;
 const STATUS_ROTATE_MS = 10_000;
 
@@ -16,27 +15,6 @@ const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const STATUS_FILE = process.env.STATUS_FILE?.trim()
   ? path.resolve(process.env.STATUS_FILE.trim())
   : fileURLToPath(new URL('./statuses.txt', import.meta.url));
-
-const TRIGGER = /^(?:(#{1,4}|-#)\s+)?f$/i;
-
-const VARIANTS = {
-  normal: { prefix: '',    size: '' },
-  big:    { prefix: '# ',  size: 'big ' },
-  small:  { prefix: '-# ', size: 'smol ' },
-};
-
-function variantFor(marker) {
-  if (!marker) return VARIANTS.normal;
-  return marker === '-#' ? VARIANTS.small : VARIANTS.big;
-}
-
-function startCooldown(map, key, ms) {
-  const stamp = Date.now();
-  map.set(key, stamp);
-  setTimeout(() => {
-    if (map.get(key) === stamp) map.delete(key);
-  }, ms).unref();
-}
 
 function clientOptions() {
   return { cache: { guilds: 0 } };
@@ -212,15 +190,13 @@ async function createSelfHostedClient(name, apiHost) {
 }
 
 function attachHandlers(name, client, statusText) {
-  const lastUser = new Map();
-  const lastChannel = new Map();
-
   client.on(Events.Ready, () => {
     console.log(`[${name}] Ready as ${client.user?.username}`);
   });
 
   setupStatus(name, client, statusText);
   setupStatsCommand(client, name);
+  setupRespectsCommand(client, name);
 
   client.on('error', (err) => {
     console.error(`[${name}] Gateway error: ${err?.message ?? err}`);
@@ -250,31 +226,6 @@ function attachHandlers(name, client, statusText) {
       console.log(`[${name}] Reconnected as ${client.user?.username}`);
     }
     connectionLost = false;
-  });
-
-  client.on(Events.MessageCreate, async (message) => {
-    if (message.author.bot) return;
-
-    const match = TRIGGER.exec(message.content?.trim() ?? '');
-    if (!match) return;
-    const { prefix, size } = variantFor(match[1]);
-
-    const now = Date.now();
-    const userKey = `${message.channelId}:${message.author.id}`;
-    if (now - (lastUser.get(userKey) ?? 0) < USER_COOLDOWN_MS) return;
-    if (now - (lastChannel.get(message.channelId) ?? 0) < CHANNEL_COOLDOWN_MS) return;
-    startCooldown(lastUser, userKey, USER_COOLDOWN_MS);
-    startCooldown(lastChannel, message.channelId, CHANNEL_COOLDOWN_MS);
-
-    try {
-      await message.send(`${prefix}<@${message.author.id}> has paid ${size}respects`);
-    } catch (err) {
-      if (err?.code && err?.statusCode) {
-        console.warn(`[${name}] Couldn't reply in channel ${message.channelId}: ${err.code} (${err.message})`);
-      } else {
-        console.error(`[${name}] Failed to send:`, err);
-      }
-    }
   });
 }
 

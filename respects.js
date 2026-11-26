@@ -3,18 +3,12 @@ import { Events } from '@fluxerjs/core';
 const USER_COOLDOWN_MS = 3000;
 const CHANNEL_COOLDOWN_MS = 1000;
 
-const TRIGGER = /^(?:(#{1,4}|-#)\s+)?f$/i;
-
 const VARIANTS = {
-  normal: { prefix: '',    size: '' },
-  big:    { prefix: '# ',  size: 'big ' },
-  small:  { prefix: '-# ', size: 'smol ' },
+  normal: { trigger: /^f$/i,          reply: (user) => `${user} has paid respects` },
+  big:    { trigger: /^#{1,4}\s+f$/i, reply: (user) => `# ${user} has paid big respects` },
+  small:  { trigger: /^-#\s+f$/i,     reply: (user) => `-# ${user} has paid smol respects` },
+  bold:   { trigger: /^\*\*f\*\*$/i,   reply: (user) => `**${user} was pretty bold to pay respects**` },
 };
-
-function variantFor(marker) {
-  if (!marker) return VARIANTS.normal;
-  return marker === '-#' ? VARIANTS.small : VARIANTS.big;
-}
 
 function startCooldown(map, key, ms) {
   const stamp = Date.now();
@@ -31,9 +25,9 @@ export function setupRespectsCommand(client, instanceName) {
   client.on(Events.MessageCreate, async (message) => {
     if (message.author.bot) return;
 
-    const match = TRIGGER.exec(message.content?.trim() ?? '');
-    if (!match) return;
-    const { prefix, size } = variantFor(match[1]);
+    const content = message.content?.trim() ?? '';
+    const variant = Object.values(VARIANTS).find(({ trigger }) => trigger.test(content));
+    if (!variant) return;
 
     const now = Date.now();
     const userKey = `${message.channelId}:${message.author.id}`;
@@ -43,7 +37,7 @@ export function setupRespectsCommand(client, instanceName) {
     startCooldown(lastChannel, message.channelId, CHANNEL_COOLDOWN_MS);
 
     try {
-      await message.send(`${prefix}<@${message.author.id}> has paid ${size}respects`);
+      await message.send(variant.reply(`<@${message.author.id}>`));
     } catch (err) {
       if (err?.code && err?.statusCode) {
         console.warn(`[${instanceName}] Couldn't reply in channel ${message.channelId}: ${err.code} (${err.message})`);

@@ -13,7 +13,7 @@ const VARIANTS = {
   caution: { trigger: /^> \[!CAUTION\]\s+F$/i, reply: (user) => `> [!CAUTION] ${user} cautiously paid respects` },
   note: { trigger: /^> \[!NOTE\]\s+F$/i, reply: (user) => `> [!NOTE] ${user} has noted respects` },
   warning: { trigger: /^> \[!WARNING\]\s+F$/i, reply: (user) => `> [!WARNING] ${user} has dangerously paid respects` },
-  important: { trigger: /^> \[!IMPORTANT\]\s+F$/i, reply: (user) => `> [!IMPORTANT] ${user} has paid respects` },
+  important: { trigger: /^> \[!IMPORTANT\]\s+F$/i, reply: (user) => `> [!IMPORTANT] ${user} has paid important respects` },
 };
 
 function startCooldown(map, key, ms) {

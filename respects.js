@@ -8,6 +8,7 @@ const VARIANTS = {
   big:    { trigger: /^#{1,4}\s+f$/i, reply: (user) => `# ${user} has paid big respects` },
   small:  { trigger: /^-#\s+f$/i,     reply: (user) => `-# ${user} has paid smol respects` },
   bold:   { trigger: /^\*\*f\*\*$/i,   reply: (user) => `**${user} was pretty bold to pay respects**` },
+  italic: { trigger: /^\*f\*$/i, reply: (user) => `*${user} has paid fancy respects*` },
 };
 
 function startCooldown(map, key, ms) {

@@ -71,7 +71,7 @@ irm "https://raw.githubusercontent.com/Pay-Respects/PayRespects-Docker/main/inst
 ```
 Once the three files have downloaded, open the `.env` file. It explains what each setting does and how to configure it.
 
-Fill in the settings you want to use. Leave settings empty if you don't need them, Or remove them entirely from the `.env`. Do not comment out variables, as that only works on bare metal, not Docker.
+Fill in the settings you want to use. Leave settings empty if you don't need them, Or remove them entirely from the `.env`.
 
 ```
 docker compose pull

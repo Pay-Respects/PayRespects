@@ -13,6 +13,7 @@ In a chat with the bot in it. You type f. and the bot will ping you.
 | `-# f`                    | `-# @user has paid smol respects`    |
 | `**f**`                    | `-# @user was pretty bold to pay respects`    |
 | `*f*`                    | `-# @user has paid fancy respects`    |
+| `> [!TIP] F`                    | `> [!TIP] @user has tipped respects`    |
 
 ## Status
 

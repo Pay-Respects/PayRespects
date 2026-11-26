@@ -98,6 +98,6 @@ Look in `.env.example for everything you need to know.`
 
 ## Notes
 - Logs are tagged with the instance name you set. for selfhosts. The official instance will have the tag 'official' It will look like '[NAME] Ready as [BOT NAME]'
-- A instance that fails at startup should be logged and skipped. 
+- A instance that fails at startup will be skipped. 
 - If a instance goes offline well the bot is running. the bot logs '[NAME] Gateway error' 
 - The SDK will keep reconnecting once and a while. when it reconnects it will log as '[NAME] Reconnected as [BOT]'

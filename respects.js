@@ -14,6 +14,11 @@ const VARIANTS = {
   note: { trigger: /^> \[!NOTE\]\s+F$/i, reply: (user) => `> [!NOTE] ${user} has noted respects` },
   warning: { trigger: /^> \[!WARNING\]\s+F$/i, reply: (user) => `> [!WARNING] ${user} has dangerously paid respects` },
   important: { trigger: /^> \[!IMPORTANT\]\s+F$/i, reply: (user) => `> [!IMPORTANT] ${user} has paid important respects` },
+  list: { trigger: /^-\s+f$/i, reply: (user) => `- ${user} has listed their respects` },
+  secret: { trigger: /^\|\|f\|\|$/i, reply: (user) => `||${user} has secretly paid respects||` },
+  exclaim: { trigger: /^f!$/i, reply: (user) => `${user} enthusiastically pays respects` },
+  question: { trigger: /^f\?$/i, reply: (user) => `${user} is questioning the respects` },
+  love: { trigger: /^f\s+<3$/i, reply: (user) => `${user} has paid heartfelt respects` },
 };
 
 function startCooldown(map, key, ms) {

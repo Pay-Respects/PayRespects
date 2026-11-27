@@ -22,6 +22,7 @@ export const VARIANTS = {
   turbo: { trigger: /^f>>>$/i, reply: (user) => `${user} has paid respects at T U R B O speed` },
   unpay: { trigger: /^-f$/i, reply: (user) => `${user} has taken back their respects` },
   lazy: { trigger: /^f<<<$/i, reply: (user) => `${user} has paid respects lazily` },
+  ghost: { trigger: /^~~f~~$/i, reply: (user) => `${user} has ghosted their respects` },
 };
 
 function startCooldown(map, key, ms) {

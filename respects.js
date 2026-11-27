@@ -3,7 +3,7 @@ import { Events } from '@fluxerjs/core';
 const USER_COOLDOWN_MS = 3000;
 const CHANNEL_COOLDOWN_MS = 1000;
 
-const VARIANTS = {
+export const VARIANTS = {
   normal: { trigger: /^f$/i,          reply: (user) => `${user} has paid respects` },
   big:    { trigger: /^#{1,4}\s+f$/i, reply: (user) => `# ${user} has paid big respects` },
   small:  { trigger: /^-#\s+f$/i,     reply: (user) => `-# ${user} has paid smol respects` },

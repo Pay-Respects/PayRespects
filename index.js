@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { Client, Events } from '@fluxerjs/core';
 import { setupRespectsCommand } from './respects.js';
 import { setupStatsCommand } from './stats.js';
+import { setupListCommand } from './list.js';
 
 const STATUS_BASE_MS = 60_000;
 const STATUS_ROTATE_MS = 10_000;
@@ -197,6 +198,7 @@ function attachHandlers(name, client, statusText) {
   setupStatus(name, client, statusText);
   setupStatsCommand(client, name);
   setupRespectsCommand(client, name);
+  setupListCommand(client, name);
 
   client.on('error', (err) => {
     console.error(`[${name}] Gateway error: ${err?.message ?? err}`);

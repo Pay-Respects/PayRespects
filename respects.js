@@ -19,6 +19,7 @@ const VARIANTS = {
   exclaim: { trigger: /^f!$/i, reply: (user) => `${user} enthusiastically pays respects` },
   question: { trigger: /^f\?$/i, reply: (user) => `${user} is questioning the respects` },
   love: { trigger: /^f\s+<3$/i, reply: (user) => `${user} has paid heartfelt respects` },
+  turbo: { trigger: /^f>>>$/i, reply: (user) => `${user} has paid respects at T U R B O speed` },
 };
 
 function startCooldown(map, key, ms) {

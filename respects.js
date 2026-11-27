@@ -20,6 +20,8 @@ export const VARIANTS = {
   question: { trigger: /^f\?$/i, reply: (user) => `${user} is questioning the respects` },
   love: { trigger: /^f\s+<3$/i, reply: (user) => `${user} has paid heartfelt respects` },
   turbo: { trigger: /^f>>>$/i, reply: (user) => `${user} has paid respects at T U R B O speed` },
+  unpay: { trigger: /^-f$/i, reply: (user) => `${user} has taken back their respects` },
+  lazy: { trigger: /^f<<<$/i, reply: (user) => `${user} has paid respects lazily` },
 };
 
 function startCooldown(map, key, ms) {

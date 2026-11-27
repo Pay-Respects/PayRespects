@@ -11,13 +11,20 @@ In a chat with the bot in it. You type f. and the bot will ping you.
 | `f`                       | `@user has paid respects`            |
 | `# f` (up to `#### f`)    | `# @user has paid big respects`      |
 | `-# f`                    | `-# @user has paid smol respects`    |
-| `**f**`                    | `-# @user was pretty bold to pay respects`    |
-| `*f*`                    | `-# @user has paid fancy respects`    |
-| `> [!TIP] F`                    | `> [!TIP] @user has tipped respects`    |
-| `> [!CAUTION] F`                    | `> [!CAUTION] @user cautiously paid respects`    |
-| `> [!NOTE] F`                    | `> [!NOTE] @user has noted respects`    |
-| `> [!WARNING] F`                    | `> [!WARNING] @user has dangerously paid respects`    |
-| `> [!IMPORTANT] F`                    | `> [!IMPORTANT] @user has paid respects`    |
+| `**f**`                   | `-# @user was pretty bold to pay respects`    |
+| `*f*`                     | `-# @user has paid fancy respects`    |
+| `> [!TIP] F`              | `> [!TIP] @user has tipped respects`    |
+| `> [!CAUTION] F`          | `> [!CAUTION] @user cautiously paid respects`    |
+| `> [!NOTE] F`             | `> [!NOTE] @user has noted respects`    |
+| `> [!WARNING] F`          | `> [!WARNING] @user has dangerously paid respects`    |
+| `> [!IMPORTANT] F`        | `> [!IMPORTANT] @user has paid respects`    |
+| `- f`                     | `- @user has listed their respects` |
+| `F!`                      | `@user enthusiastically pays respects` |
+| `F?`                      | `@user is questioning the respects` |
+| `f <3`                    | `@user has paid heartfelt respects` |
+
+We have an `||f||` trigger with the response `@user has secretly paid respects` 
+I cant put it in the markdown because it will break the markdown. so im putting it here instead
 
 ## Status
 

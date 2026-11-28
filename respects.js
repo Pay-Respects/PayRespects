@@ -23,6 +23,8 @@ export const VARIANTS = {
   unpay: { trigger: /^-f$/i, reply: (user) => `${user} has taken back their respects` },
   lazy: { trigger: /^f<<<$/i, reply: (user) => `${user} has paid respects lazily` },
   ghost: { trigger: /^~~f~~$/i, reply: (user) => `${user} has ghosted their respects` },
+  exe: { trigger: /^f\.exe$/i, reply: (user) => `${user} has executed their respects` },
+  salute: { trigger: /^f\s+o7$/i, reply: (user) => `${user} has saluted while paying respects` },
 };
 
 function startCooldown(map, key, ms) {

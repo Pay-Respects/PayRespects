@@ -26,6 +26,8 @@ In a chat with the bot in it. You type f. and the bot will ping you.
 | `-f`                    | `@user has taken back their respects` |
 | `f<<<`                    | `@user has paid respects lazily` |
 | `~~~f~~~`                    | `@user has ghosted their respects` |
+| `f.exe`                    | `@user has executed their respects` |
+| `f o7`                    | `@user has saluted while paying respects` |
 
 We have an `||f||` trigger with the response `@user has secretly paid respects` 
 I cant put it in the markdown because it will break the markdown. so im putting it here instead

@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { EmbedBuilder, Events, Routes } from '@fluxerjs/core';
 
 const COMMAND = /^pr!stats(?:\s|$)/i;
@@ -9,6 +12,24 @@ const CHANNEL_COOLDOWN_MS = 2000;
 
 const lastUser = new Map();
 const lastChannel = new Map();
+
+function readFluxerJsVersion() {
+  try {
+    let dir = path.dirname(fileURLToPath(import.meta.resolve('@fluxerjs/core')));
+    for (let i = 0; i < 5; i++) {
+      try {
+        const pkg = JSON.parse(readFileSync(path.join(dir, 'package.json'), 'utf8'));
+        if (pkg.name === '@fluxerjs/core') return `v${pkg.version}`;
+      } catch {
+      }
+      dir = path.dirname(dir);
+    }
+  } catch {
+  }
+  return 'unknown';
+}
+
+const FLUXERJS_VERSION = readFluxerJsVersion();
 
 function startCooldown(map, key, ms) {
   const stamp = Date.now();
@@ -75,6 +96,7 @@ export async function runStatsCommand(message, client, instanceName) {
         { name: 'Memory', value: formatMemory(process.memoryUsage().rss), inline: true },
         { name: 'Uptime', value: formatDuration(process.uptime()), inline: true },
         { name: 'Communities', value: String(client.guilds.size), inline: true },
+        { name: 'Fluxer.js', value: FLUXERJS_VERSION, inline: true },
       )
       .setFooter({ text: SUPPORT_FOOTER });
 

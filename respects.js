@@ -2,6 +2,7 @@ import { Events } from '@fluxerjs/core';
 
 const USER_COOLDOWN_MS = 3000;
 const CHANNEL_COOLDOWN_MS = 1000;
+const ALLOW_BOT_RESPONSE = process.env.FLUXER_ALLOW_BOT_RESPONSE?.toLowerCase() === 'true';
 
 export const VARIANTS = {
   normal: { trigger: /^f$/i,          reply: (user) => `${user} has paid respects` },
@@ -40,7 +41,7 @@ export function setupRespectsCommand(client, instanceName) {
   const lastChannel = new Map();
 
   client.on(Events.MessageCreate, async (message) => {
-    if (message.author.bot) return;
+    if (message.author.bot && !ALLOW_BOT_RESPONSE) return;
 
     const content = message.content?.trim() ?? '';
     const variant = Object.values(VARIANTS).find(({ trigger }) => trigger.test(content));

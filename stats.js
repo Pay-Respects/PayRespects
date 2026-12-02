@@ -9,6 +9,7 @@ const EMBED_COLOR = 0x9B59B6;
 
 const USER_COOLDOWN_MS = 5000;
 const CHANNEL_COOLDOWN_MS = 2000;
+const ALLOW_BOT_RESPONSE = process.env.FLUXER_ALLOW_BOT_RESPONSE?.toLowerCase() === 'true';
 
 const lastUser = new Map();
 const lastChannel = new Map();
@@ -112,7 +113,7 @@ export async function runStatsCommand(message, client, instanceName) {
 
 export function setupStatsCommand(client, instanceName) {
   client.on(Events.MessageCreate, async (message) => {
-    if (message.author.bot) return;
+    if (message.author.bot && !ALLOW_BOT_RESPONSE) return;
     if (!isStatsCommand(message.content)) return;
     await runStatsCommand(message, client, instanceName);
   });

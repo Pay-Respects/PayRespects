@@ -4,6 +4,7 @@ import { VARIANTS } from './respects.js';
 const PAGE_SIZE = 10;
 const USER_COOLDOWN_MS = 3000;
 const COMMAND = /^pr!list(?:\s+(\d+))?$/i;
+const ALLOW_BOT_RESPONSE = process.env.FLUXER_ALLOW_BOT_RESPONSE?.toLowerCase() === 'true';
 
 function regexToExample(regex) {
   const src = regex.source;
@@ -39,7 +40,7 @@ export function setupListCommand(client, instanceName) {
   const lastUser = new Map();
 
   client.on(Events.MessageCreate, async (message) => {
-    if (message.author.bot) return;
+    if (message.author.bot && !ALLOW_BOT_RESPONSE) return;
 
     const match = COMMAND.exec(message.content?.trim() ?? '');
     if (!match) return;

@@ -54,8 +54,12 @@ export function setupRespectsCommand(client, instanceName) {
     startCooldown(lastUser, userKey, USER_COOLDOWN_MS);
     startCooldown(lastChannel, message.channelId, CHANNEL_COOLDOWN_MS);
 
+    const sender = message.author.bot || message.webhookId
+      ? `**${(message.author.globalName || message.author.username).replace(/[@<]/g, '$&\u200b')}**`
+      : `<@${message.author.id}>`;
+
     try {
-      await message.send(variant.reply(`<@${message.author.id}>`));
+      await message.send(variant.reply(sender));
     } catch (err) {
       if (err?.code && err?.statusCode) {
         console.warn(`[${instanceName}] Couldn't reply in channel ${message.channelId}: ${err.code} (${err.message})`);

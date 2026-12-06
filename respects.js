@@ -28,6 +28,11 @@ export const VARIANTS = {
   salute: { trigger: /^f\s+o7$/i, reply: (user) => `${user} has saluted while paying respects` },
 };
 
+function senderName(client, message) {
+  const raw = client._getMessageCache?.(message.channelId)?.get(message.id)?.author;
+  return raw?.global_name || raw?.username || message.author.globalName || message.author.username;
+}
+
 function startCooldown(map, key, ms) {
   const stamp = Date.now();
   map.set(key, stamp);
@@ -55,7 +60,7 @@ export function setupRespectsCommand(client, instanceName) {
     startCooldown(lastChannel, message.channelId, CHANNEL_COOLDOWN_MS);
 
     const sender = message.author.bot || message.webhookId
-      ? `**${(message.author.globalName || message.author.username).replace(/[@<]/g, '$&\u200b')}**`
+      ? `**${senderName(client, message).replace(/[@<]/g, '$&\u200b')}**`
       : `<@${message.author.id}>`;
 
     try {

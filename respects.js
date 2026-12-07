@@ -26,6 +26,11 @@ export const VARIANTS = {
   ghost: { trigger: /^~~f~~$/i, reply: (user) => `${user} has ghosted their respects` },
   exe: { trigger: /^f\.exe$/i, reply: (user) => `${user} has executed their respects` },
   salute: { trigger: /^f\s+o7$/i, reply: (user) => `${user} has saluted while paying respects` },
+  wave: { trigger: /^f~$/i, reply: (user) => `${user} has paid wavy respects` },
+  plus: { trigger: /^f\+$/i, reply: (user) => `${user} has added extra respects` },
+  elevated: { trigger: /^f\^$/i, reply: (user) => `${user} has elevated their respects` },
+  money: { trigger: /^f\$$/i, reply: (user) => `${user} has paid expensive respects` },
+  confused: { trigger: /^f\?!$/i, reply: (user) => `${user} has paid questionable respects` },
 };
 
 function senderName(client, message) {

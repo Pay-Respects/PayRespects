@@ -11,6 +11,6 @@
     "node": ">=22.13"
   },
   "dependencies": {
-    "@fluxerjs/core": "^3.3.0"
+    "@fluxerjs/core": "^3.5.0"
   }
 }

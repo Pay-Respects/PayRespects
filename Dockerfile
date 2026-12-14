@@ -9,5 +9,5 @@ COPY index.js ./
 COPY stats.js ./
 COPY respects.js ./
 COPY list.js ./
-
+COPY statuses.js ./
 CMD ["node", "index.js"]

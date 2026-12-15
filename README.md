@@ -6,36 +6,7 @@ A "Press F to Pay Respects" Bot for Fluxer. This bot is built with Fluxer JS and
 
 In a chat with the bot in it. You type f. and the bot will ping you.
 
-| You send                  | Bot replies                          |
-| ------------------------- | ------------------------------------ |
-| `f`                       | `@user has paid respects`            |
-| `# f` (up to `#### f`)    | `# @user has paid big respects`      |
-| `-# f`                    | `-# @user has paid smol respects`    |
-| `**f**`                   | `-# @user was pretty bold to pay respects`    |
-| `*f*`                     | `-# @user has paid fancy respects`    |
-| `> [!TIP] F`              | `> [!TIP] @user has tipped respects`    |
-| `> [!CAUTION] F`          | `> [!CAUTION] @user cautiously paid respects`    |
-| `> [!NOTE] F`             | `> [!NOTE] @user has noted respects`    |
-| `> [!WARNING] F`          | `> [!WARNING] @user has dangerously paid respects`    |
-| `> [!IMPORTANT] F`        | `> [!IMPORTANT] @user has paid respects`    |
-| `- f`                     | `- @user has listed their respects` |
-| `F!`                      | `@user enthusiastically pays respects` |
-| `F?`                      | `@user is questioning the respects` |
-| `f <3`                    | `@user has paid heartfelt respects` |
-| `f>>>`                    | `@user has paid respects at T U R B O speed` |
-| `-f`                    | `@user has taken back their respects` |
-| `f<<<`                    | `@user has paid respects lazily` |
-| `~~~f~~~`                    | `@user has ghosted their respects` |
-| `f.exe`                    | `@user has executed their respects` |
-| `f o7`                    | `@user has saluted while paying respects` |
-| `f~`                    | `@user has paid wavy respects` |
-| `f+`                    | `@user has added extra respects` |
-| `f^`                    | `@user has elevated their respects` |
-| `F$`                    | `@user has paid expensive respects` |
-| `F?!`                    | `@user has paid questionable respects` |
-
-We have an `||f||` trigger with the response `@user has secretly paid respects` 
-I cant put it in the markdown because it will break the markdown. so im putting it here instead
+To view the triggers the bot has, When the bot is online, you can do `pr!list` to view all the commands. I would list them here, but i dont want it taking up the entire readme
 
 ## Status
 

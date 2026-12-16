@@ -5,10 +5,10 @@ const CHANNEL_COOLDOWN_MS = 1000;
 const ALLOW_BOT_RESPONSE = process.env.FLUXER_ALLOW_BOT_RESPONSE?.toLowerCase() === 'true';
 
 export const VARIANTS = {
-  normal: { trigger: /^f$/i,          reply: (user) => `${user} has paid respects` },
+  normal: { trigger: /^f$/i, reply: (user) => `${user} has paid respects` },
   big:    { trigger: /^#{1,4}\s+f$/i, reply: (user) => `# ${user} has paid big respects` },
-  small:  { trigger: /^-#\s+f$/i,     reply: (user) => `-# ${user} has paid smol respects` },
-  bold:   { trigger: /^\*\*f\*\*$/i,   reply: (user) => `**${user} was pretty bold to pay respects**` },
+  small:  { trigger: /^-#\s+f$/i, reply: (user) => `-# ${user} has paid smol respects` },
+  bold:   { trigger: /^\*\*f\*\*$/i, reply: (user) => `**${user} was pretty bold to pay respects**` },
   italic: { trigger: /^\*f\*$/i, reply: (user) => `*${user} has paid fancy respects*` },
   tip: { trigger: /^> \[!TIP\]\s+F$/i, reply: (user) => `> [!TIP] ${user} has tipped respects` },
   caution: { trigger: /^> \[!CAUTION\]\s+F$/i, reply: (user) => `> [!CAUTION] ${user} cautiously paid respects` },

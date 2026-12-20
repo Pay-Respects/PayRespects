@@ -110,6 +110,7 @@ will make the bot respond with the following information
 - Memory
 - Uptime
 - Communities
+- Fluxer.js Version
 
 ## Configuration
 

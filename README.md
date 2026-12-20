@@ -29,7 +29,7 @@ Then it shows that line in the status for 10 seconds. Then goes back to the norm
 
 ## Custom Triggers
 
-The bot supports being able to add custom triggers to payrespects. So you aren't just limited to what the bot already has.
+The bot supports being able to add custom triggers to Pay Respects. So you aren't just limited to what the bot already has.
 You will find a `triggers.json` with its contents being `{}` As of right now. the closed brackets tell the bot there is nothing to load. So it gets skipped.
 
 If you want to add your own custom triggers. Here is some examples you can use.

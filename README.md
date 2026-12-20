@@ -27,6 +27,31 @@ example3
 The normal status. Which is the community count or what you sent in .env stays up for 1 minute. Then it picks a random line from the `statuses.txt` Or what file name you set in .env
 Then it shows that line in the status for 10 seconds. Then goes back to the normal status. over and over. 
 
+## Custom Triggers
+
+The bot supports being able to add custom triggers to payrespects. So you aren't just limited to what the bot already has.
+You will find a `triggers.json` with its contents being `{}` As of right now. the closed brackets tell the bot there is nothing to load. So it gets skipped.
+
+If you want to add your own custom triggers. Here is some examples you can use.
+
+```json
+{
+  "example1": { "trigger": "/^f\\s+example1$/i", "reply": "${user} has paid example respects" }
+}
+```
+
+And if you want more then one it will just be
+
+```json
+{
+  "example1": { "trigger": "/^f\\s+example1$/i", "reply": "${user} has paid example1 respects" },
+  "example2": { "trigger": "/^f\\s+example2$/i", "reply": "${user} has paid example2 respects" },
+  "example3": { "trigger": "/^f\\s+example3$/i", "reply": "${user} has paid example3 respects" }
+}
+```
+
+Be warned that the trigger does use regex for the trigger. so you can do spaces. new lines, Anything. Adding new triggers requires you to restart the bot for it to take effect
+
 ## Requirements, If you are looking for docker instructions. see [here](https://github.com/Pay-Respects/PayRespects#docker-setup)
 
 - Node.js 22.13 or newer

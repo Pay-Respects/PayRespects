@@ -10,5 +10,6 @@ COPY stats.js ./
 COPY respects.js ./
 COPY list.js ./
 COPY statuses.js ./
+COPY customtriggers.js ./
 
 CMD ["node", "index.js"]

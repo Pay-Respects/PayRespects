@@ -64,7 +64,7 @@ cp .env.example .env
 ```
 Then go in the .env and configure your settings. Then in your terminal that is added to the folder the bot code is in. you do `npm start`
 
-Give the bot permission to view channels and send messages.
+Give the bot permission to view channels and send messages., Please do be aware that this keeps a open terminal the entire time the bot is online. its more like testing then bare metal. hosting it on baremetal with systemctl will be in the docs soon, once i have motivation
 
 ## Docker Setup
 

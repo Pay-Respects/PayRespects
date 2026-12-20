@@ -1,4 +1,5 @@
 import { Events } from '@fluxerjs/core';
+import { loadCustomTriggers } from './customtriggers.js';
 
 const USER_COOLDOWN_MS = 3000;
 const CHANNEL_COOLDOWN_MS = 1000;
@@ -32,6 +33,8 @@ export const VARIANTS = {
   money: { trigger: /^f\$$/i, reply: (user) => `${user} has paid expensive respects` },
   confused: { trigger: /^f\?!$/i, reply: (user) => `${user} has paid questionable respects` },
 };
+
+Object.assign(VARIANTS, loadCustomTriggers(VARIANTS));
 
 function senderName(client, message) {
   const raw = client._getMessageCache?.(message.channelId)?.get(message.id)?.author;

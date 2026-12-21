@@ -32,7 +32,7 @@ export const VARIANTS = {
   elevated: { trigger: /^f\^$/i, reply: (user) => `${user} has elevated their respects` },
   money: { trigger: /^f\$$/i, reply: (user) => `${user} has paid expensive respects` },
   confused: { trigger: /^f\?!$/i, reply: (user) => `${user} has paid questionable respects` },
-  silly: { trigger: /^f\s+<3$/i, reply: (user) => `${user} has paid silly respect` },
+  silly: { trigger: /^f\s+:3$/i, reply: (user) => `${user} has paid silly respect` },
   devious: { trigger: /^f\s+>:3$/i, reply: (user) => `${user} has paid devious respects` },
 };
 

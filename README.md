@@ -56,17 +56,87 @@ Be warned that the trigger does use regex for the trigger. so you can do spaces.
 
 - Node.js 22.13 or newer
 
-## Setup
+## Bare Metal Setup (systemd)
 
-```sh
-npm install
-cp .env.example .env
+First you need to clone PayRespects. Do
 ```
-Then go in the .env and configure your settings. Then in your terminal that is added to the folder the bot code is in. you do `npm start`
+git clone https://github.com/Pay-Respects/PayRespects.git
+```
+In the directory you want payrespects in.
 
-Give the bot permission to view channels and send messages., Please do be aware that this keeps a open terminal the entire time the bot is online. its more like testing then bare metal. hosting it on baremetal with systemctl will be in the docs soon, once i have motivation
+Install dependents
+```
+npm install --omit=dev
+```
+Now you need to configure .env, bot token. anything needed
+```
+cp .env.example .env
+nano .env
+```
 
-## Docker Setup
+If you plan on adding custom triggers refer to the docs at the start of this readme before going forward. well, you can configure them at any time
+
+Now you need to test the bot to make sure it works as intended. start the bot with
+```
+npm start
+```
+If it works. Then continue. if not. address the issues the console logs gives you in .env
+
+Now you gotta find the npm paths
+```
+which npm
+```
+Important: If Node.js is installed through NVM, use the full paths returned by these commands. systemd does not automatically load your NVM environment. Make sure to use the absolute path to npm in `ExecStart` so systemd can find and execute it correctly.
+
+Now its time to create the systemctl service
+```
+sudo nano /etc/systemd/system/payrespects.service
+```
+
+And add this
+```
+[Unit]
+Description=PayRespects
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+WorkingDirectory=/full/path/to/your/pay/respects/directory
+ExecStart=/path/to/npm start
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+Configure the ExecStart to your npm path. your user should be your terminal username.
+This makes sure the bot restarts if it crashes. Save it with `crl o` exit nano with `ctrl x`
+
+restart the service
+```
+sudo systemctl daemon-reload
+```
+
+Enable PayRespects Service
+```
+sudo systemctl enable payrespects
+```
+
+and finally. Start PayRespects
+```
+sudo systemctl start payrespects
+```
+
+You can verify the bot is running via
+```
+sudo systemctl status payrespects
+```
+Look at the bottom of the ReadMe for steps on how to manage the bot on bare metal. With systemctl
+
+
+## Setup (Docker)
 
 ## Requirements
 
@@ -115,6 +185,17 @@ will make the bot respond with the following information
 ## Configuration
 
 Look in `.env.example for everything you need to know.`
+
+## Systemctl Management
+
+| Action | Command |
+|---|---|
+| Start | `sudo systemctl start payrespects` |
+| Stop | `sudo systemctl stop payrespects` |
+| Restart | `sudo systemctl restart payrespects` |
+| Status | `sudo systemctl status payrespects` |
+| Enable on boot | `sudo systemctl enable payrespects` |
+| Disable on boot | `sudo systemctl disable payrespects` |
 
 ## Notes
 - Logs are tagged with the instance name you set. for selfhosts. The official instance will have the tag 'official' It will look like '[NAME] Ready as [BOT NAME]'

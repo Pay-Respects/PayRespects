@@ -1,6 +1,6 @@
 {
   "name": "PayRespects",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Press F to pay respects bot for Fluxer",
   "type": "module",
   "main": "index.js",
